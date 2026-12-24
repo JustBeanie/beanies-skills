@@ -1,0 +1,63 @@
+{
+  "groups": [
+    {
+      "title": "Get your bearings",
+      "text": "Before the first line of code.",
+      "skills": {
+        "map-a-codebase": {
+          "asks": ["How does this project work?", "Where would I change the login page?"],
+          "next": {"plan-a-project": "when you know the code and want to change it", "find-past-work": "when the reason for something isn't in the code"}
+        },
+        "find-past-work": {
+          "asks": ["What did we decide about the retry limit?", "Where did we fix that upload error?"],
+          "next": {"map-a-codebase": "when the answer is in the code and not in a session", "save-as-a-skill": "when you keep looking up the same steps"}
+        },
+        "plan-a-project": {
+          "asks": ["I want to build a recipe app. Make a plan first.", "Break this idea into tasks."],
+          "next": {"map-a-codebase": "when the plan builds on code you don't know yet", "write-a-readme": "when the first version works"}
+        }
+      }
+    },
+    {
+      "title": "Improve the code",
+      "text": "Prove each change, and lose nothing on the way.",
+      "skills": {
+        "find-bugs": {
+          "asks": ["Is the payment module solid?", "Audit this folder for bugs."],
+          "next": {"make-it-faster": "when it is correct but slow", "split-a-big-file": "when the file is too tangled to test"}
+        },
+        "make-it-faster": {
+          "asks": ["The tests take nine minutes. Can we fix that?", "Why is this page so slow?"],
+          "next": {"find-bugs": "to check what the faster version might have broken"}
+        },
+        "split-a-big-file": {
+          "asks": ["This file is 3,000 lines. Break it up.", "Split this class into modules."],
+          "next": {"find-bugs": "for the bugs you noted on the way", "map-a-codebase": "when you can't tell who uses the file"}
+        },
+        "tidy-a-repo": {
+          "asks": ["Clean up my old branches.", "Which of these worktrees can go?"],
+          "next": {"find-past-work": "when you can't remember what a branch was for"}
+        }
+      }
+    },
+    {
+      "title": "Write it down",
+      "text": "For the next reader, whether that is a person or an agent.",
+      "skills": {
+        "write-a-readme": {
+          "asks": ["This repo needs a README.", "Write release notes since the last version."],
+          "next": {"write-plainly": "when the steps are right but the text is heavy"}
+        },
+        "write-plainly": {
+          "asks": ["This sounds like a robot wrote it. Fix it.", "Tighten this post."],
+          "next": {"write-a-readme": "when the page is missing facts and not only style"}
+        },
+        "save-as-a-skill": {
+          "asks": ["Save what we just did as a skill.", "Remember this way of working."],
+          "next": {"write-plainly": "to shorten the text of the new skill"}
+        }
+      }
+    }
+  ],
+  "picker": ["find-bugs", "make-it-faster", "tidy-a-repo", "write-plainly", "map-a-codebase"]
+}

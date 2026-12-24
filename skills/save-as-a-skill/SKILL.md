@@ -18,4 +18,4 @@ Done when a fresh session, given only the skill, does the job the way you wanted
    - One page. Put long reference material in a file next to it.
    - No secrets, private addresses or personal paths.
 6. **Try it** in a fresh session on a real task, and on a neighboring task where it should stay closed. Fix the skill, not the test.
-7. **Add it**: put it in `skills/<name>/`, run `python check.py` and the tests, and open a pull request.
+7. **Add it**: put it in `skills/<name>/`, list it in `docs/catalog.json`, run `python check.py` and the tests, and open a pull request.

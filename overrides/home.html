@@ -1,0 +1,34 @@
+{% extends "main.html" %}
+{% block htmltitle %}<title>Beanie's Skills: ways of working for coding agents</title>{% endblock %}
+{% block extrahead %}
+  {% include "social.html" %}
+  {% for plane in ['sky', 'range', 'foothills', 'summit'] %}
+    <link rel="preload" as="image" type="image/webp" href="{{ ('images/' ~ plane ~ '.webp') | url }}">
+  {% endfor %}
+{% endblock %}
+{% block hero %}
+<section class="alpine" aria-labelledby="intro">
+  <div class="landscape" aria-hidden="true">
+    <div class="scene">
+      {% for plane in ['sky', 'range', 'foothills', 'summit'] %}
+        <img class="{{ plane }}" src="{{ ('images/' ~ plane ~ '.webp') | url }}" width="1942" height="809" alt="">
+      {% endfor %}
+    </div>
+  </div>
+  <div class="alpine-inner md-grid">
+    <div class="alpine-copy">
+      <h1 id="intro">Beanie’s<br><span>Skills</span></h1>
+      <p>Ways of working worth keeping. Short skills that your coding agent opens only when the job calls for one.</p>
+      <div class="bn-hero__actions">
+        <a class="md-button md-button--primary" href="{{ 'install/' | url }}">Install the skills</a>
+        <a class="md-button" href="#skills">See the skills</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+  {{ super() }}
+  <script type="module" src="{{ 'assets/layers.js' | url }}"></script>
+  <script type="module" src="{{ 'assets/picker.js' | url }}"></script>
+{% endblock %}

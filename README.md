@@ -2,6 +2,8 @@
 
 *Ways of working worth keeping.*
 
+**[Read the docs](https://justbeanie.github.io/beanies-skills/)**
+
 My own agent skills: short instructions that Claude Code, or any agent that reads the open Agent Skills format, opens only when a task needs them. They are general and fit any project.
 
 <!-- skills -->
@@ -21,7 +23,13 @@ My own agent skills: short instructions that Claude Code, or any agent that read
 
 ## Install
 
-You need Git, and Python 3.11 or later for the two skills that have a script. On Windows:
+With [Node.js](https://nodejs.org/), pick the skills you want:
+
+```sh
+npx skills add JustBeanie/beanies-skills
+```
+
+Or link all of them from a clone. You need Git, and Python 3.11 or later for the two skills that have a script. On Windows:
 
 ```powershell
 git clone https://github.com/JustBeanie/beanies-skills
@@ -33,7 +41,7 @@ It links each skill into `~\.claude\skills`, so keep the clone: `git pull` there
 
 ## Add one
 
-Ask for the `save-as-a-skill` skill, or do it by hand: write `skills/<name>/SKILL.md`, then run
+Ask for the `save-as-a-skill` skill, or do it by hand: write `skills/<name>/SKILL.md`, add it to `docs/catalog.json` for the docs site, then run
 
 ```sh
 python check.py --list
@@ -42,7 +50,9 @@ python -m unittest discover -s tests
 
 `check.py` refuses a missing "Use when" or "Done when" and broken links, and searches every file for secrets, private addresses and personal paths. To have it catch words of your own, such as a home domain, list them in `private-words.txt`, one a line; Git ignores that file. It can't tell whether a skill is any good. Try it on a real task.
 
-The artwork is made by `assets/build.py`, which knits the hat stitch by stitch. It needs Pillow, NumPy and the Inter font, which nothing else here does.
+The artwork is made by `assets/build.py`, which knits the hat stitch by stitch. It needs Pillow, NumPy and, for the header, the Inter font, which nothing else here does.
+
+To see the docs site, run `python -m pip install -r requirements-docs.txt` and `python -m mkdocs serve`. Its skill pages are made from each `SKILL.md`. GitHub publishes it from `master`.
 
 ## Problems and ideas
 

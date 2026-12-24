@@ -1,0 +1,25 @@
+name: Docs
+# Builds the site when something in it changes. GitHub publishes it from the mirror.
+on:
+  pull_request:
+    paths: ["docs/**", "overrides/**", "scripts/**", "skills/**", "mkdocs.yml", "requirements-docs.txt", ".forgejo/workflows/docs.yml"]
+  workflow_dispatch:
+jobs:
+  build:
+    # The runner is a private machine, so a pull request from a fork never runs on it.
+    if: forgejo.event_name != 'pull_request' || forgejo.event.pull_request.head.repo.full_name == forgejo.repository
+    runs-on: lab-linux
+    timeout-minutes: 10
+    container:
+      image: docker.io/library/python:3.14-bookworm@sha256:e49d39abd1c4bea92dcd5ef3fc2d7af4428bddae392507ab0e9fcca47dbe50d4
+    steps:
+      # The theme needs a newer Python than the image of the tests has, and this one has no Node for the checkout action.
+      - name: Check out
+        env:
+          TOKEN: ${{ forgejo.token }}
+        run: |
+          git init -q .
+          git -c "http.extraHeader=Authorization: Bearer $TOKEN" fetch -q --depth 1 "${{ forgejo.server_url }}/${{ forgejo.repository }}" "${{ forgejo.sha }}"
+          git checkout -q FETCH_HEAD
+      - run: python -m pip install -q -r requirements-docs.txt
+      - run: python -m mkdocs build --strict

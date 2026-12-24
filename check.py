@@ -8,6 +8,7 @@ Words of your own that must stay private, such as a home domain, go in private-w
 Git ignores that file, so only your own computer checks for them.
 """
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -72,6 +73,16 @@ def leaks(root):
     return problems
 
 
+def catalog(root):
+    """Skills that the docs site's catalog leaves out, or that no longer exist."""
+    file = root / "docs" / "catalog.json"
+    if not file.is_file():
+        return []
+    listed = {name for group in json.loads(file.read_text(encoding="utf-8"))["groups"] for name in group["skills"]}
+    present = {folder.name for folder in (root / "skills").iterdir() if folder.is_dir()}
+    return [f"docs/catalog.json must {'list' if name in present else 'drop'} {name}" for name in sorted(listed ^ present)]
+
+
 def table(rows):
     lines = ["| Skill | What it does |", "|---|---|"]
     lines += [f"| [{name}](skills/{name}/SKILL.md) | {description.split('. ')[0].rstrip('.')} |"
@@ -86,6 +97,7 @@ def main(argv=None, root=ROOT):
         description, found = check_skill(folder)
         rows.append((folder.name, description))
         problems += [f"{folder.name}: {problem}" for problem in found]
+    problems += catalog(root)
     problems += leaks(root)
     readme = root / "README.md"
     text = readme.read_text(encoding="utf-8")

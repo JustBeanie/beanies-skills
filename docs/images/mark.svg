@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>A knit beanie</title>
+  <path d="M14 70C14 38 28 24 50 24s36 14 36 46Z" fill="#1e546a" stroke="#ffbe3e" stroke-width="4"/>
+  <path d="M27 51l6 8 6-8 6 8 5-8 5 8 6-8 6 8 6-8" fill="none" stroke="#fdf0dc" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="7" y="66" width="86" height="25" rx="8" fill="#17455a" stroke="#ffbe3e" stroke-width="4"/>
+  <path d="M24 72v13M37 72v13M50 72v13M63 72v13M76 72v13" stroke="#ffbe3e" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  <circle cx="50" cy="17" r="13" fill="#e24a28"/>
+</svg>

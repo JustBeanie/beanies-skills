@@ -1,11 +1,15 @@
 # SPDX-License-Identifier: MIT
 """Draw the Beanie's Skills artwork: a knit beanie on a summit, under a golden moon.
 
-    python assets/build.py FONT
+    python assets/build.py [FONT]
 
-Writes to assets/: beanies-skills.webp (the README header) and beanies-skills-avatar.png (512 x 512).
-FONT is Inter's variable font file (https://rsms.me/inter/). Needs Pillow and NumPy; nothing else in this
-repository does. summit.webp is the landscape of the Volcano Hybrid header, before its title was added.
+Writes the layers of the docs site's banner to docs/images/: sky, range, foothills and summit. It also
+writes card.jpg there, the README header at the size that links shared elsewhere show.
+With FONT, Inter's variable font file (https://rsms.me/inter/), it also writes to assets/:
+beanies-skills.webp (the README header) and beanies-skills-avatar.png (512 x 512).
+
+Needs Pillow and NumPy; nothing else in this repository does. summit.webp is the landscape of the Volcano
+Hybrid header, before its title was added, and ridges.webp is the same landscape without the summit.
 The hat is knitted here, stitch by stitch, and hides the device that stands on the rock there.
 """
 
@@ -19,6 +23,7 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 OUT = Path(__file__).resolve().parent
+SITE = OUT.parent / "docs" / "images"
 S = 2  # draw this much larger, then shrink for smooth edges
 IVORY, GOLD = (253, 240, 220), (255, 190, 62)
 YARN = {".": (30, 84, 106), "o": (250, 236, 212), "y": (255, 186, 60), "r": (226, 74, 40)}
@@ -196,8 +201,43 @@ def glow(img, points, color, width):
     img.alpha_composite(layer)
 
 
-def scene():
-    img = golden(Image.open(OUT / "summit.webp"))
+# Where each layer of the banner begins, traced along its skyline. Each one is filled down to the bottom.
+SKYLINES = {
+    "range": """0 655 584 519 721 445 850 381 995 302 1100 270 1142 288 1164 310 1174 309 1201 295 1224 314 1248 320
+        1268 307 1285 295 1294 294 1307 284 1329 296 1346 310 1364 318 1384 321 1404 336 1424 345 1437 344
+        1450 337 1464 349 1483 356 1502 366 1514 364 1530 351 1545 343 1558 331 1580 328 1594 316 1610 305
+        1631 299 1653 294 1665 292 1687 277 1708 284 1732 287 1748 295 1760 296 1776 288 1795 280 1875 207
+        1944 220""",
+    "foothills": """0 661 48 648 81 656 138 636 234 685 362 656 401 641 472 680 619 634 681 646 762 611 824 586
+        867 587 916 609 980 595 1040 606 1111 601 1174 616 1308 575 1432 607 1510 588 1664 560 1790 510
+        1880 466 1944 453""",
+    "summit": """505 809 563 791 614 770 674 756 712 742 737 714 755 699 779 691 812 689 851 664 892 654 918 651
+        946 654 986 640 1009 644 1040 653 1064 653 1091 663 1140 700 1600 700 1651 684 1694 683 1739 677
+        1772 678 1810 673 1831 675 1879 697 1944 711""",
+}
+
+
+def cut(img, layer):
+    """Keep only what lies below a layer's skyline."""
+    numbers = [int(n) for n in SKYLINES[layer].split()]
+    points = [(x * S, y * S) for x, y in zip(numbers[::2], numbers[1::2])]
+    shape = Image.new("L", (img.width * S, img.height * S), 0)
+    ImageDraw.Draw(shape).polygon([*points, (img.width * S, img.height * S), (points[0][0], img.height * S)], fill=255)
+    out = img.copy()
+    out.putalpha(shape.resize(img.size, Image.LANCZOS))
+    return out
+
+
+def banner():
+    """The scene in layers, back to front. The page moves them at different speeds as it scrolls."""
+    summit = golden(Image.open(OUT / "summit.webp"))
+    ridges = golden(Image.open(OUT / "ridges.webp").resize(summit.size, Image.LANCZOS))
+    return {"sky": ridges, "range": cut(ridges, "range"), "foothills": cut(ridges, "foothills"),
+            "summit": scene(cut(summit, "summit"))}
+
+
+def scene(img):
+    """Put the hat and its yarn on the rock."""
     cx, width = 1371, 668
     beanie = moonlit(hat(width))
     left, top = cx - beanie.width // 2, 746 - round(752 / 650 * width)
@@ -230,9 +270,17 @@ def title(img, font):
 
 
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) > 2:
         raise SystemExit(__doc__)
-    img = scene()
+    SITE.mkdir(parents=True, exist_ok=True)
+    for name, layer in banner().items():
+        layer = layer.convert("RGB") if name == "sky" else layer
+        layer.save(SITE / f"{name}.webp", quality=84, method=6)
+    header = Image.open(OUT / "beanies-skills.webp").convert("RGB")
+    header.resize((1200, 500), Image.LANCZOS).save(SITE / "card.jpg", quality=88)  # for links shared elsewhere
+    if len(sys.argv) == 1:
+        return
+    img = scene(golden(Image.open(OUT / "summit.webp")))
     square = img.crop((1371 - 404, 0, 1371 + 404, 808)).convert("RGB")
     square.resize((512, 512), Image.LANCZOS).save(OUT / "beanies-skills-avatar.png", optimize=True)
     title(img, sys.argv[1])

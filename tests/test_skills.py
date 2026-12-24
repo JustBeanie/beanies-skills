@@ -51,6 +51,13 @@ class Check(unittest.TestCase):
         self.assertIn("does not lead", self.problems(body="Done when [x](../other.md)."))
         self.assertIn("missing", self.problems(body="Done when scripts/run.py works."))
 
+    def test_the_sites_catalog_lists_every_skill(self):
+        (self.root / "skills" / "new").mkdir(parents=True)
+        self.assertEqual(check.catalog(self.root), [])
+        (self.root / "docs").mkdir()
+        (self.root / "docs/catalog.json").write_text('{"groups": [{"skills": {"old": {}}}]}', encoding="utf-8")
+        self.assertEqual(check.catalog(self.root), ["docs/catalog.json must list new", "docs/catalog.json must drop old"])
+
     def leaks(self, text, name="notes/a.md"):
         (self.root / name).parent.mkdir(exist_ok=True)
         (self.root / name).write_text(text, encoding="utf-8")

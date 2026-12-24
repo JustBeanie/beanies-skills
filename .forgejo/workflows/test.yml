@@ -1,0 +1,23 @@
+name: Tests
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+jobs:
+  test:
+    # The runner is a lab machine, so a pull request from a fork never runs on it.
+    if: forgejo.event_name != 'pull_request' || forgejo.event.pull_request.head.repo.full_name == forgejo.repository
+    runs-on: lab-linux
+    timeout-minutes: 5
+    # Node runs the checkout action. The image also has Python 3.11, the oldest version supported.
+    container:
+      image: docker.io/library/node:24-bookworm@sha256:49f7adaf9f1574bc45c20ea317139b39a59d7e758d0e93745e112fd85cb42623
+    steps:
+      - uses: https://code.forgejo.org/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the skills
+        run: python3 -B check.py
+      - name: Unit tests
+        run: python3 -B -W error::SyntaxWarning -m unittest discover -s tests

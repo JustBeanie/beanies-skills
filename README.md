@@ -1,4 +1,4 @@
-# Beanie's Skills
+<h1 align="center"><img src="assets/beanies-skills.webp" alt="Beanie's Skills" width="100%"></h1>
 
 *Ways of working worth keeping.*
 
@@ -39,6 +39,8 @@ python -m unittest discover -s tests
 ```
 
 `check.py` refuses a missing "Use when" or "Done when", broken links, secrets, private addresses and personal paths. It can't tell whether a skill is any good. Try it on a real task.
+
+The artwork is made by `assets/build.py`, which knits the hat stitch by stitch. It needs Pillow, NumPy and the Inter font, which nothing else here does.
 
 ## License
 

@@ -21,13 +21,15 @@ My own agent skills: short instructions that Claude Code, or any agent that read
 
 ## Install
 
-You need Git, and Python 3.11 or later for the two skills that have a script. On Windows, from a clone:
+You need Git, and Python 3.11 or later for the two skills that have a script. On Windows:
 
 ```powershell
-.\install.ps1
+git clone https://github.com/JustBeanie/beanies-skills
+cd beanies-skills
+powershell -ExecutionPolicy Bypass -File install.ps1
 ```
 
-It links each skill into `~\.claude\skills`, so `git pull` also updates the installed ones. Elsewhere, link or copy the folders in `skills/` into `~/.claude/skills/`.
+It links each skill into `~\.claude\skills`, so keep the clone: `git pull` there also updates the installed ones. A skill you already have under the same name is left alone. Elsewhere, link or copy the folders in `skills/` into `~/.claude/skills/`.
 
 ## Add one
 
@@ -38,9 +40,13 @@ python check.py --list
 python -m unittest discover -s tests
 ```
 
-`check.py` refuses a missing "Use when" or "Done when", broken links, secrets, private addresses and personal paths. It can't tell whether a skill is any good. Try it on a real task.
+`check.py` refuses a missing "Use when" or "Done when" and broken links, and searches every file for secrets, private addresses and personal paths. To have it catch words of your own, such as a home domain, list them in `private-words.txt`, one a line; Git ignores that file. It can't tell whether a skill is any good. Try it on a real task.
 
 The artwork is made by `assets/build.py`, which knits the hat stitch by stitch. It needs Pillow, NumPy and the Inter font, which nothing else here does.
+
+## Problems and ideas
+
+Open an issue on [GitHub](https://github.com/JustBeanie/beanies-skills/issues). That repository is a mirror: each sync overwrites its branches, so a pull request can't be merged there. If I take yours, I add it to the source by hand and credit you.
 
 ## License
 

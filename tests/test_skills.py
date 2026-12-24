@@ -50,9 +50,22 @@ class Check(unittest.TestCase):
         self.assertIn("Done when", self.problems(body="Go."))
         self.assertIn("does not lead", self.problems(body="Done when [x](../other.md)."))
         self.assertIn("missing", self.problems(body="Done when scripts/run.py works."))
-        self.assertIn("private address", self.problems(body="Done when 192.168." + "1.5 answers."))
-        self.assertIn("personal path", self.problems(body="Done when C:\\Users" + "\\me works."))
-        self.assertIn("access token", self.problems(body="Done when ghp_" + "a" * 30))
+
+    def leaks(self, text, name="notes/a.md"):
+        (self.root / name).parent.mkdir(exist_ok=True)
+        (self.root / name).write_text(text, encoding="utf-8")
+        return check.leaks(self.root)
+
+    def test_private_details_are_found_in_any_file(self):
+        for text, what in (("192.168." + "1.5", "a private address"), ("C:\\Users" + "\\me", "a personal path"),
+                           ("ghp_" + "a" * 30, "an access token"), ("nas." + "lan", "a private host name")):
+            self.assertEqual(self.leaks(f"See {text} now."), [f"notes/a.md has {what}"])
+        self.assertEqual(self.leaks("See example.com now."), [])
+
+    def test_your_own_private_words_are_found_but_not_printed(self):
+        (self.root / "private-words.txt").write_text("\nhome.example\n", encoding="utf-8")
+        self.assertEqual(self.leaks("Open git.HOME.example now."), ["notes/a.md has private word 2"])
+        self.assertEqual(self.leaks("Open homeXexample now."), [])
 
 
 class Find(unittest.TestCase):

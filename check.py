@@ -1,8 +1,11 @@
 # SPDX-License-Identifier: MIT
-"""Check every skill: the format, broken links, secrets and private details.
+"""Check every skill's format and links, and search every file here for secrets and private details.
 
     python check.py            check; exit 1 on a problem
     python check.py --list     also rewrite the table in README.md
+
+Words of your own that must stay private, such as a home domain, go in private-words.txt, one a line.
+Git ignores that file, so only your own computer checks for them.
 """
 
 import re
@@ -18,7 +21,7 @@ FORBIDDEN = {
     "a private key": r"-----BEGIN [A-Z ]*PRIVATE KEY",
     "an access token": r"\b(?:gh[pousr]_\w{20,}|github_pat_\w{20,}|glpat-[\w-]{16,}|sk-[\w-]{20,}|AKIA[0-9A-Z]{16})",
     "a private address": r"\b(?:10(?:\.\d{1,3}){3}|192\.168(?:\.\d{1,3}){2}|172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2})\b",
-    "a private host name": r"(?i)\b(?:[a-z0-9-]+\.)*(?:beanie\.zip|[a-z0-9-]+\.(?:lan|internal))\b",
+    "a private host name": r"(?i)\b(?:[a-z0-9-]+\.)*[a-z0-9-]+\.(?:lan|internal|home\.arpa)\b",
     "a personal path": r"(?i)\b[a-z]:[\\/]+users[\\/]|(?<![\w.])/(?:home|users)/[a-z0-9]",
 }
 
@@ -50,11 +53,23 @@ def check_skill(folder):
     for script in re.findall(r"scripts/[\w.-]+", text):
         if not (folder / script).is_file():
             problems.append(f"{script} is missing")
-    for file in sorted(p for p in folder.rglob("*") if p.is_file() and "__pycache__" not in p.parts):
-        body = file.read_text(encoding="utf-8", errors="replace")
-        problems += [f"{file.relative_to(folder).as_posix()} has {what}" for what, pattern in FORBIDDEN.items()
-                     if re.search(pattern, body)]
     return description, problems
+
+
+def leaks(root):
+    """Secrets and private details in any file under root. The words themselves are never printed."""
+    own = root / "private-words.txt"
+    words = own.read_text(encoding="utf-8").split("\n") if own.is_file() else []
+    patterns = FORBIDDEN | {f"private word {n}": "(?i)" + re.escape(word.strip())
+                            for n, word in enumerate(words, 1) if word.strip()}
+    problems = []
+    for file in sorted(root.rglob("*")):
+        name = file.relative_to(root)
+        if file == own or not file.is_file() or {".git", "__pycache__"} & set(name.parts):
+            continue
+        body = file.read_text(encoding="utf-8", errors="replace")
+        problems += [f"{name.as_posix()} has {what}" for what, pattern in patterns.items() if re.search(pattern, body)]
+    return problems
 
 
 def table(rows):
@@ -71,6 +86,7 @@ def main(argv=None, root=ROOT):
         description, found = check_skill(folder)
         rows.append((folder.name, description))
         problems += [f"{folder.name}: {problem}" for problem in found]
+    problems += leaks(root)
     readme = root / "README.md"
     text = readme.read_text(encoding="utf-8")
     new = re.sub(re.escape(START) + ".*" + re.escape(END), lambda match: table(rows), text, flags=re.S)

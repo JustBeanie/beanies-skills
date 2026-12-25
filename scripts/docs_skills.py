@@ -62,7 +62,6 @@ def page(name, skill, titles):
     return f"""---
 title: {json.dumps(skill["title"])}
 description: {json.dumps(skill["does"])}
-template: skill.html
 ---
 
 <p class="trail"><a href="../">Skills</a> <span aria-hidden="true">/</span> {skill["group"]}</p>
@@ -142,7 +141,6 @@ def on_files(files, config):
     files.append(File.generated(config, "skills/index.md", content=f"""---
 title: All skills
 description: Every skill in the collection, by the kind of work it helps with
-template: skill.html
 hide: [toc]
 ---
 

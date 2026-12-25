@@ -18,12 +18,13 @@ hooks:
 
 extra_css:
   - assets/summit.css
-  - assets/layers.css
 
 plugins:
   - material/search
   - beanie:
       yarn: marigold
+      card: images/card.jpg
+      card_alt: A knit beanie on a summit under a golden moon
 
 exclude_docs: catalog.json
 

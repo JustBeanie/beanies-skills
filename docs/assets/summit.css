@@ -8,6 +8,7 @@
   --yarn: #ffbe3e;
   --yarn-light: #ffd98a;
   --pom: #ff7a5c;
+  --ground: #031422;
   --md-default-bg-color--light: #07192499;
   --md-default-fg-color--lighter: #bfd1d966;
   --md-default-fg-color--lightest: #bfd1d924;
@@ -37,10 +38,14 @@
 .md-typeset .trail a { text-decoration: none; }
 
 /* Home page */
-.alpine ~ .md-main .md-main__inner { margin-top: 0; }
-.alpine ~ .md-main .md-content__inner { padding-top: 0; margin-bottom: 0; }
-.alpine ~ .md-main .md-content__inner > h1,
-.alpine ~ .md-main .md-content__inner::before { display: none; }
+.bn-banner { --title-size: clamp(2.6rem, 7.6vw, 5.4rem); --title-size-small: clamp(3rem, 17vw, 5rem); }
+.bn-banner h1 { line-height: .96; }
+@media (min-width: 801px) { .bn-banner p { max-width: 34ch; } }
+.bn-banner .md-button:not(.md-button--primary, :hover, :focus) { border-color: #6a8695; }
+.bn-banner + .bn-knit { display: none; }
+.bn-banner ~ .md-main .md-main__inner { margin-top: 0; }
+.bn-banner ~ .md-main .md-content__inner { padding-top: 0; margin-bottom: 0; }
+.bn-banner ~ .md-main .md-content__inner::before { display: none; }
 .guide-row, .guide-block {
   padding: clamp(2.2rem, 5.5vw, 4.2rem) 0;
   border-bottom: 1px solid var(--seam);

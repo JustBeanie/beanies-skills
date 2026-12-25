@@ -5,6 +5,21 @@ description: Short skills that teach a coding agent how to find bugs, plan, tidy
 hide:
   - navigation
   - toc
+hero:
+  title: Beanie’s
+  accent: Skills
+  text: Ways of working worth keeping. Short skills that your coding agent opens only when the job calls for one.
+  size: [1942, 809]
+  layers: # assets/build.py makes them
+    - images/sky.webp
+    - images/range.webp
+    - images/foothills.webp
+    - images/summit.webp
+  actions:
+    - label: Install the skills
+      url: install/
+    - label: See the skills
+      url: "#skills"
 ---
 
 <section class="guide-row" id="try" markdown>

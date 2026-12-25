@@ -1,7 +1,6 @@
 ---
 title: Install
 description: Install all of the skills or just one, update them, and remove them again
-template: skill.html
 ---
 
 # Install

@@ -1,7 +1,6 @@
 ---
 title: Add a skill
 description: Turn a way of working into a skill, check it, and suggest it for this collection
-template: skill.html
 ---
 
 # Add a skill

@@ -1,7 +1,6 @@
 ---
 title: How skills work
 description: What a skill is, when an agent opens it, and what these ones have in common
-template: skill.html
 ---
 
 # How skills work

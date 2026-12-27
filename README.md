@@ -9,6 +9,7 @@ My own agent skills: short instructions that Claude Code, or any agent that read
 <!-- skills -->
 | Skill | What it does |
 |---|---|
+| [10xspeed](skills/10xspeed/SKILL.md) | Look for a tenfold speedup in a codebase by questioning its design, and measure every idea |
 | [find-bugs](skills/find-bugs/SKILL.md) | Search existing code for real bugs in repeated passes, prove each one, and fix it |
 | [find-past-work](skills/find-past-work/SKILL.md) | Search earlier Claude Code and Codex sessions on this computer for a decision, a command or a discussion |
 | [make-it-faster](skills/make-it-faster/SKILL.md) | Make slow code, tests, builds or pages faster by measuring first and proving the gain |

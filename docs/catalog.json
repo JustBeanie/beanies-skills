@@ -28,7 +28,11 @@
         },
         "make-it-faster": {
           "asks": ["The tests take nine minutes. Can we fix that?", "Why is this page so slow?"],
-          "next": {"find-bugs": "to check what the faster version might have broken"}
+          "next": {"10xspeed": "when tuning isn't enough and the design is in the way", "find-bugs": "to check what the faster version might have broken"}
+        },
+        "10xspeed": {
+          "asks": ["Find a 10x speedup in this codebase.", "We tuned everything and it's still far too slow."],
+          "next": {"make-it-faster": "when one slow spot is all that's left", "find-bugs": "to check what the new design might have broken"}
         },
         "split-a-big-file": {
           "asks": ["This file is 3,000 lines. Break it up.", "Split this class into modules."],
